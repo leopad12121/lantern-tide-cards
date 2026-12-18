@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lantern Tide — a river duel in cards</title>
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="river" width="1280" height="800"></canvas>
+
+  <header id="topbar">
+    <section id="ferryman-panel" class="panel">
+      <div class="portrait" aria-hidden="true">
+        <svg viewBox="0 0 80 80"><circle cx="40" cy="26" r="13" fill="#1b2a3a"/><path d="M14 78 Q40 40 66 78 Z" fill="#13202e"/><rect x="58" y="8" width="4" height="52" rx="2" fill="#5a4632" transform="rotate(14 60 34)"/><circle cx="70" cy="14" r="8" fill="#ffb84d"/><circle cx="70" cy="14" r="13" fill="rgba(255,184,77,.25)"/></svg>
+      </div>
+      <div class="panel-main">
+        <div class="panel-name">The Ferryman <span id="ferryman-shield" class="shield-chip"></span></div>
+        <div class="hpbar"><div id="ferryman-hp-fill" class="hp-fill enemy"></div><span id="ferryman-hp-text" class="hp-text"></span></div>
+        <div id="ferryman-note" class="panel-note"></div>
+      </div>
+    </section>
+
+    <section id="opponent-hand" aria-label="Ferryman's hand"></section>
+    <div id="opponent-hand-label">Ferryman’s hand</div>
+
+    <section id="intent-panel" class="panel">
+      <div class="intent-label">Ferryman’s next move</div>
+      <div id="intent-card"></div>
+    </section>
+  </header>
+
+  <div id="combo-banner" role="status"></div>
+  <div id="floaters"></div>
+  <ol id="log" aria-label="Duel log"></ol>
+  <div id="turn-chip"></div>
+
+  <footer id="bottombar">
+    <section id="player-panel" class="panel">
+      <div class="panel-name">You, the Lantern-Keeper</div>
+      <div class="hpbar"><div id="player-hp-fill" class="hp-fill"></div><span id="player-hp-text" class="hp-text"></span></div>
+      <div id="player-status" class="panel-note"></div>
+      <div id="oil-row" aria-label="Oil"></div>
+    </section>
+
+    <section id="hand" aria-label="Your hand"></section>
+
+    <section id="controls">
+      <div id="piles"></div>
+      <button id="end-turn" type="button">End Turn<br><small>Space</small></button>
+      <div id="hint">Click a card or press 1–8.<br>←/→ select, Enter plays.</div>
+    </section>
+  </footer>
+
+  <div id="overlay" hidden>
+    <div id="overlay-card">
+      <div id="overlay-lanterns" aria-hidden="true">🏮</div>
+      <h1 id="overlay-title">Lantern Tide</h1>
+      <p id="overlay-text"></p>
+      <div id="overlay-rules"></div>
+      <button id="overlay-button" type="button">Light the Lantern</button>
+      <p id="overlay-keys">Keyboard: 1–8 play a card · Space ends turn · R restarts</p>
+    </div>
+  </div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
